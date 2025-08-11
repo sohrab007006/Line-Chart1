@@ -1,0 +1,30 @@
+Line Chart with Relative Offset (Pine Script v4)
+This script plots a line chart on TradingView that fetches price data from a user-selected timeframe and applies a relative offset to the price values. The offset is calculated as a percentage of the price, allowing the line to be displayed slightly above or below the actual price.
+
+Features:
+Fetches price data from any desired timeframe (e.g., 1 minute, 1 hour, daily).
+
+Applies a relative offset to the price, expressed as a percentage of the price itself.
+
+Useful for comparing prices across different timeframes or adding shifted price lines on the main chart for clarity.
+
+Inputs:
+Source: The price data to plot (default is the close price).
+
+Timeframe: The timeframe to retrieve the price from (e.g., "D" for daily, "60" for 60 minutes).
+
+Offset (% of price): Percentage offset applied to the price for shifting the line up or down (default is 0.1%).
+
+Use Case:
+This script is handy when you want to visualize and compare price movements from different timeframes on a single chart. The relative offset prevents the lines from overlapping exactly, enhancing chart readability.
+//@version=4
+study("Line Chart with Relative Offset", overlay=true)
+
+src = input(title="Source", type=input.source, defval=close)
+tf = input(title="Timeframe", type=input.resolution, defval="")
+offset_pct = input(title="Offset (% of price)", type=input.float, defval=0.1)
+
+price = security(syminfo.tickerid, tf, src)
+yOffset = price * offset_pct / 100
+
+plot(price + yOffset, title="Line with Relative Offset", color=color.orange, linewidth=2)
